@@ -216,3 +216,12 @@ Use: llpeak [options] directories...   or  files
    llpeak -montage=4x3 -include=\*.png -output=bigImage.png ~/tiles
 
 </pre>
+
+### Install on Windows (signed release)
+
+Download `llpeak-<version>-x64.zip` from the [release](https://github.com/landenlabs/llpeak/releases),
+unblock it, extract it, and run `powershell -ExecutionPolicy Bypass -File .\install-msix.ps1`.
+`llpeak.exe` and its MSIX package are signed with a self-signed `CN=LanDen Labs` certificate, which
+the script trusts with one UAC prompt. The package puts the `llpeak` command on your PATH.
+`uninstall-msix.ps1` removes it again. See [how-to-install.md](how-to-install.md);
+`scripts\build-dist.ps1` builds the signed zip locally.
